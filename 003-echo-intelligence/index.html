@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,14 +15,19 @@
   <script defer src="js/audio.js"></script>
   <script defer src="js/main.js"></script>
 </head>
+
 <body data-state="idle">
   <main class="shell">
-    <header class="top"><div class="brand"><span class="mark" aria-hidden="true">◉</span> E C H O <small> / 03</small></div><div class="top-note">LABORATÓRIO DE INTERAÇÃO<br>PROTÓTIPO EXPERIMENTAL</div></header>
+    <header class="top">
+      <div class="brand"><span class="mark" aria-hidden="true">◉</span> E C H O <small> / 03</small></div>
+      <div class="top-note">LABORATÓRIO DE INTERAÇÃO<br>PROTÓTIPO EXPERIMENTAL</div>
+    </header>
     <section class="workspace" aria-label="Assistente Echo">
       <div class="stage">
         <div class="stage-top"><span>CORE / VISUAL SYSTEM</span><span>● ONLINE</span></div>
         <canvas id="sphere" aria-hidden="true"></canvas>
-        <div class="state"><span class="signal" aria-hidden="true"></span><span id="state-name" role="status">EM ESPERA</span></div>
+        <div class="state"><span class="signal" aria-hidden="true"></span><span id="state-name" role="status">EM
+            ESPERA</span></div>
         <p id="state-description" class="state-description">Aguardando seu próximo comando.</p>
         <div class="stage-bottom"><span id="theme-name">GEOMETRIA / ESFERA</span><span>03 / INTELLIGENCE</span></div>
       </div>
@@ -29,31 +35,75 @@
         <div class="eyebrow">03 / CANAL DE COMUNICAÇÃO</div>
         <h1>Dê forma<br>ao pensamento<span>.</span></h1>
         <p class="intro">Uma entidade experimental que transforma linguagem em respostas, luz e geometria.</p>
-        <div class="model-lab"><label for="model-mode" class="eyebrow">MOTOR DE INTELIGÊNCIA</label><select id="model-mode"><option value="demo">Demonstração · regras locais</option><option value="local">LLM local · Ollama</option></select><p class="hint" id="model-info">Simulação determinística, sem IA externa.</p></div>
-        <button id="mic" class="primary" type="button"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6"/></svg><span id="mic-label">Iniciar conversa</span></button>
+        <div class="model-lab"><label for="model-mode" class="eyebrow">MOTOR DE INTELIGÊNCIA</label><select
+            id="model-mode">
+            <option value="demo">Demonstração · regras locais</option>
+            <option value="local">LLM local · Ollama</option>
+          </select>
+          <p class="hint" id="model-info">Simulação determinística, sem IA externa.</p>
+        </div>
+        <button id="mic" class="primary" type="button"><svg aria-hidden="true" width="21" height="21"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <rect x="9" y="2" width="6" height="13" rx="3" />
+            <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-3 0h6" />
+          </svg><span id="mic-label">Iniciar conversa</span></button>
         <p class="hint" id="notice" role="status">O microfone é ativado apenas por você. Também é possível digitar.</p>
-        <form id="text-form"><label for="command">OU DIGITE UM COMANDO</label><div class="input-row"><input id="command" maxlength="500" placeholder="Ex.: explique o DNA" autocomplete="off" required><button id="send" type="submit" aria-label="Enviar comando">↗</button></div></form>
-        <div class="suggestions" aria-label="Comandos de exemplo"><button type="button" data-command="Olá">Olá</button><button type="button" data-command="Mostre Saturno">Saturno</button><button type="button" data-command="Mostre o oceano">Oceano</button><button type="button" data-command="Mostre fogo">Fogo</button><button type="button" data-command="Explique o DNA">DNA</button><button type="button" data-command="Mostre uma galáxia">Galáxia</button><button type="button" data-command="Mais energia">Energia</button><button type="button" data-command="Fique calmo">Calma</button><button type="button" data-command="Volte ao normal">Normal</button></div>
-        <div class="transcript"><div class="eyebrow">ENTRADA / VOCÊ</div><p id="heard">Nenhum comando recebido.</p><div class="eyebrow">SAÍDA / ECHO</div><p id="answer" role="status">Olá. Estou esperando sua instrução.</p></div>
-        <div class="model-lab"><div class="lab-head"><span class="eyebrow">CONTRATO / JSON</span><span id="response-source">SEM RESPOSTA</span></div><pre id="json-view" tabindex="0">{}</pre><details><summary>Contexto da sessão <span id="history-count">0</span>/4 turnos</summary><div id="history-view"></div></details></div>
+        <form id="text-form"><label for="command">OU DIGITE UM COMANDO</label>
+          <div class="input-row"><input id="command" maxlength="500" placeholder="Ex.: explique o DNA"
+              autocomplete="off" required><button id="send" type="submit" aria-label="Enviar comando">↗</button></div>
+        </form>
+        <div class="suggestions" aria-label="Comandos de exemplo"><button type="button"
+            data-command="Olá">Olá</button><button type="button" data-command="Mostre Saturno">Saturno</button><button
+            type="button" data-command="Mostre o oceano">Oceano</button><button type="button"
+            data-command="Mostre fogo">Fogo</button><button type="button"
+            data-command="Explique o DNA">DNA</button><button type="button"
+            data-command="Mostre uma galáxia">Galáxia</button><button type="button"
+            data-command="Mais energia">Energia</button><button type="button"
+            data-command="Fique calmo">Calma</button><button type="button"
+            data-command="Volte ao normal">Normal</button></div>
+        <div class="transcript">
+          <div class="eyebrow">ENTRADA / VOCÊ</div>
+          <p id="heard">Nenhum comando recebido.</p>
+          <div class="eyebrow">SAÍDA / ECHO</div>
+          <p id="answer" role="status">Olá. Estou esperando sua instrução.</p>
+        </div>
+        <div class="model-lab">
+          <div class="lab-head"><span class="eyebrow">CONTRATO / JSON</span><span id="response-source">SEM
+              RESPOSTA</span></div>
+          <pre id="json-view" tabindex="0">{}</pre>
+          <details>
+            <summary>Contexto da sessão <span id="history-count">0</span>/4 turnos</summary>
+            <div id="history-view"></div>
+          </details>
+        </div>
         <div class="audio-lab">
-          <div class="lab-head"><span class="eyebrow">SINAL / ANÁLISE DE ÁUDIO</span><span id="audio-source">INATIVO</span></div>
+          <div class="lab-head"><span class="eyebrow">SINAL / ANÁLISE DE ÁUDIO</span><span
+              id="audio-source">INATIVO</span></div>
           <div id="spectrum" class="spectrum" aria-hidden="true"></div>
           <div class="meters">
-            <div><span>VOLUME</span><meter id="level" min="0" max="1" value="0"></meter><output id="level-value">0%</output></div>
-            <div><span>GRAVES</span><meter id="bass" min="0" max="1" value="0"></meter><output id="bass-value">0%</output></div>
-            <div><span>MÉDIOS</span><meter id="mid" min="0" max="1" value="0"></meter><output id="mid-value">0%</output></div>
-            <div><span>AGUDOS</span><meter id="treble" min="0" max="1" value="0"></meter><output id="treble-value">0%</output></div>
+            <div><span>VOLUME</span><meter id="level" min="0" max="1" value="0"></meter><output
+                id="level-value">0%</output></div>
+            <div><span>GRAVES</span><meter id="bass" min="0" max="1" value="0"></meter><output
+                id="bass-value">0%</output></div>
+            <div><span>MÉDIOS</span><meter id="mid" min="0" max="1" value="0"></meter><output id="mid-value">0%</output>
+            </div>
+            <div><span>AGUDOS</span><meter id="treble" min="0" max="1" value="0"></meter><output
+                id="treble-value">0%</output></div>
           </div>
           <label class="gain-label" for="gain">Sensibilidade <output id="gain-value">2.0×</output></label>
           <input id="gain" type="range" min="0.5" max="5" step="0.1" value="2">
-          <div class="lab-actions"><button id="audio-test" type="button">Testar microfone</button><button id="audio-demo" type="button">Simular sinal</button></div>
-          <p class="hint lab-hint">Teste: apenas análise local, sem reconhecimento de palavras. Simulação: sem microfone.</p>
+          <div class="lab-actions"><button id="audio-test" type="button">Testar microfone</button><button
+              id="audio-demo" type="button">Simular sinal</button></div>
+          <p class="hint lab-hint">Teste: apenas análise local, sem reconhecimento de palavras. Simulação: sem
+            microfone.</p>
         </div>
-        <div class="options"><label><input type="checkbox" id="voice" checked> Respostas faladas</label><button id="reset" type="button">Reiniciar</button></div>
+        <div class="options"><label><input type="checkbox" id="voice" checked> Respostas faladas</label><button
+            id="reset" type="button">Reiniciar</button></div>
       </aside>
     </section>
-    <footer><span>HTML · CSS · JAVASCRIPT · CANVAS · WEB SPEECH · WEB AUDIO</span><span>INTELLIGENCE / JSON CONTRACT</span></footer>
+    <footer><span>HTML · CSS · JAVASCRIPT · CANVAS · WEB SPEECH · WEB AUDIO</span><span>INTELLIGENCE / JSON
+        CONTRACT</span></footer>
   </main>
 </body>
+
 </html>
