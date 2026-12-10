@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
+const ctx=vm.createContext({});vm.runInContext(fs.readFileSync(path.join(__dirname,'../js/audio.js'),'utf8'),ctx);
+const n=2048,rate=48000,wave=new Float32Array(n),bins=new Uint8Array(n/2);
+const metrics=(gain=2)=>ctx.audioMetrics(wave,bins,rate,n,gain);
+assert.equal(metrics().level,0);assert.equal(metrics().bass,0);
+wave.fill(.1);assert.ok(Math.abs(metrics().level-.6)<1e-6);assert.ok(metrics(1).level<metrics(2).level);
+bins.fill(255,3,11);let m=metrics();assert.ok(m.bass>.9&&m.mid===0&&m.treble===0);
+bins.fill(0);bins.fill(255,11,86);m=metrics();assert.ok(m.mid>.9&&m.treble===0);
+bins.fill(0);bins.fill(255,86,342);m=metrics();assert.ok(m.treble>.9&&m.bass===0);
+wave.fill(1);assert.equal(metrics(5).level,1);
+assert.equal(m.bands.length,24);assert.ok(m.bands.every(v=>v>=0&&v<=1));
+console.log('10 verificações de áudio passaram.');
