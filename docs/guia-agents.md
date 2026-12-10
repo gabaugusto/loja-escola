@@ -1,4 +1,5 @@
 # AGENTS.md — o combinado de trabalho
+
 O nome neste repositório é AGENTS.md (plural). É um arquivo de instruções para agentes de desenvolvimento. Algumas ferramentas o reconhecem automaticamente; outras exigem indicação explícita. Confira a ferramenta usada na aula.
 Ele não instala uma IA nem executa código. Descreve objetivo, tecnologias, limites e como verificar uma entrega.
 

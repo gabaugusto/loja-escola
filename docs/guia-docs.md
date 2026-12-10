@@ -12,4 +12,5 @@ Os exemplos são da FormiFofo, uma loja fictícia de pantufas para formigas. Ela
 | Modelo de dados | [database-model.md](database-model.md) | Relações entre usuário, produto e pedido, não SQL. |
 
 ## Experimente
+
 Antes de pedir à IA que mude tudo, invente uma loja, escreva sua visão em três linhas, uma persona e três cores. Peça que a IA revise a coerência entre público e visual. Não precisa implementar cadastro, React ou MySQL porque aparecem no PRD.

@@ -14,6 +14,7 @@ Escolha o que sua loja vende. Dê personalidade à sua entidade. Experimente for
 **Seu desafio não é construir mais uma loja virtual. É imaginar como poderíamos comprar coisas em um mundo onde as interfaces tradicionais deixaram de existir.**
 
 ## Sua missão
+
 Parta do Echo Commerce existente. Imagine uma loja de produtos impossíveis: pantufas para formigas, um mapa de sonhos, uma estação de descanso orbital. Ou invente sua própria proposta.
 
 Mantenha a jornada: escolher um produto, informar quantidade e pagamento fictício, revisar e confirmar. O Echo pergunta pelo que faltar. Não adicione sistemas comerciais, cadastro, pagamento real ou APIs pagas.

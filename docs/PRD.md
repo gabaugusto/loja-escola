@@ -38,23 +38,7 @@ Precisamos criar uma plataforma simples que permita a aquisição de pantufas ad
 
 ---
 
-# 4. Personas
-
-## Formiga Operária Olivia
-
-- 25 dias de vida.
-- Trabalha transportando folhas.
-- Busca conforto após longas jornadas.
-
-## Rainha Antônia
-
-- Responsável pelo formigueiro.
-- Compra em grandes quantidades.
-- Valoriza qualidade e durabilidade.
-
----
-
-# 5. Funcionalidades
+# 4. Funcionalidades
 
 ## Catálogo
 
@@ -109,7 +93,7 @@ para manter o catálogo atualizado.
 
 ---
 
-# 6. Fluxo Principal
+# 5. Fluxo Principal
 
 1. Usuário acessa o site.
 2. Navega pelo catálogo.
@@ -121,7 +105,7 @@ para manter o catálogo atualizado.
 
 ---
 
-# 7. Telas do MVP
+# 6. Telas do MVP
 
 ## Tela Inicial
 
@@ -158,7 +142,7 @@ para manter o catálogo atualizado.
 
 ---
 
-# 8. Modelo de Dados Inicial
+# 7. Modelo de Dados Inicial
 
 ## Usuário
 
@@ -192,7 +176,7 @@ para manter o catálogo atualizado.
 
 ---
 
-# 9. Requisitos Não Funcionais
+# 8. Requisitos Não Funcionais
 
 - Interface simples.
 - Responsiva para celular.
@@ -202,32 +186,7 @@ para manter o catálogo atualizado.
 
 ---
 
-# 10. Distribuição da Equipe
-
-## Produto e Gestão
-
-- 1 Product Owner
-- 1 Scrum Master
-
-## Desenvolvimento Frontend
-
-- 2 Desenvolvedores React
-
-## Desenvolvimento Backend
-
-- 2 Desenvolvedores Java
-
-## Banco de Dados
-
-- 1 Desenvolvedor MySQL
-
-## Qualidade
-
-- 1 Analista de Testes
-
----
-
-# 11. Métricas de Sucesso
+# 9. Métricas de Sucesso
 
 - 20 produtos cadastrados.
 - Cadastro de usuário funcionando.
@@ -236,7 +195,7 @@ para manter o catálogo atualizado.
 
 ---
 
-# 12. Futuras Evoluções
+# 10. Futuras Evoluções
 
 - Avaliações de produtos.
 - Programa de fidelidade para formigueiros.
