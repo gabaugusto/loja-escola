@@ -2,24 +2,23 @@
 function createCommerce() {
   const normalize = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const money = cents => (cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-  const aliases = {acessorios:'acessorios',papelaria:'papelaria',utilidades:'utilidades',casa:'casa',tecnologia:'tecnologia'};
   const shapes = ['sphere','crystal','galaxy','helix','saturn','ocean','fire'];
   const kinds = ['filter','reset','compare','cheapest','details','add','remove','cart','checkout','help'];
   const validId = (id, catalog) => Number.isInteger(id) && catalog.some(p=>p.id===id);
-  const named = (s,catalog) => catalog.filter(p=>normalize(p.name).split(/\s+/).some(w=>w.length>=4 && new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b').test(s))).map(p=>p.id);
+  const named = (s,catalog) => catalog.filter(p=>normalize(p.name).split(/\s+/).some(w=>w.length>=4 && new RegExp('\\b'+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'s?\\b').test(s))).map(p=>p.id);
   function parse(text,catalog,context={}) {
     const s=normalize(text), ids=named(s,catalog);
     const m=s.match(/(?:ate|menos de|no maximo|orcamento de|limite de)\s*(?:r\$\s*)?(\d+(?:[.,]\d{1,2})?)(?![\d.,])/);
     const maxPrice=m?Math.round(Number(m[1].replace(',','.'))*100):null;
-    const category=Object.keys(aliases).find(c=>new RegExp('\\b'+c+'\\b').test(s));
+    const category=[...new Set(catalog.map(p=>normalize(p.category)).filter(Boolean))].find(c=>(' '+s+' ').includes(' '+c+' '));
     const product=ids.length===1?ids[0]:null;
-    const qty=s.match(/\b(\d{1,3})\s*(?:unidades?|itens?|(?:de\s+)?(?:o\s+)?(?:fone|caderno|estojo|mochila|garrafa|luminaria))\b/);
+    const qty=s.match(/\b(?:adicione|adicionar|coloque|colocar|comprar|remova|remover|retire|retirar|exclua)\s+(\d{1,3})\b/);
     const quantity=qty?Number(qty[1]):1;
     if(/\b(limpar|resetar|todos|tudo|sem filtros)\b/.test(s))return {type:'reset'};
     if(/\b(compar|compare|comparar|comparacao)\b/.test(s))return {type:'compare',ids};
     if(/\b(mais barato|menor preco|mais barata)\b/.test(s))return {type:'cheapest'};
-    if(/\b(adicione|adicionar|coloque|colocar|comprar|quero comprar)\b/.test(s))return {type:'add',id:product??(ids.length===0?context.selectedId:null),quantity};
-    if(/\b(remova|remover|retire|retirar|exclua)\b/.test(s))return {type:'remove',id:product??(ids.length===0?context.selectedId:null),quantity};
+    if(/\b(adicione|adicionar|coloque|colocar|comprar|quero comprar)\b/.test(s))return {type:'add',id:product??(ids.length===0&&/^(?:adicione|adicionar|coloque|colocar|comprar|quero comprar|remova|remover|retire|retirar|exclua)(?:\s+(?:\d+\s+)?(?:isso|esse|essa|este|esta|o produto|ao carrinho|do carrinho))?$/.test(s)?context.selectedId:null),quantity};
+    if(/\b(remova|remover|retire|retirar|exclua)\b/.test(s))return {type:'remove',id:product??(ids.length===0&&/^(?:remova|remover|retire|retirar|exclua)(?:\s+(?:\d+\s+)?(?:isso|esse|essa|este|esta|o produto|do carrinho))?$/.test(s)?context.selectedId:null),quantity};
     if(/\b(finalizar|finalize|checkout|concluir)\b/.test(s))return {type:'checkout'};
     if(/\bcarrinho\b/.test(s))return {type:'cart'};
     if(/\b(detalhes|detalhe|sobre|quanto custa)\b/.test(s)&&product)return {type:'details',id:product};

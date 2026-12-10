@@ -11,7 +11,9 @@ function runTests(C) {
  check('combinar',()=>C.parse('papelaria até 50 reais',catalog).query==='papelaria');
  check('comparação',()=>C.validate(C.parse('Compare o caderno e o estojo',catalog),catalog).ids.join(',')==='2,6');
  check('mais barato',()=>C.parse('qual o mais barato?',catalog).type==='cheapest');
- check('adicionar',()=>C.parse('adicione 2 fones',catalog).type==='add');
+ check('plural e quantidade',()=>{const a=C.validate(C.parse('adicione 2 fones',catalog),catalog);return a.id===5&&a.quantity===2;});
+ check('categoria autoral',()=>C.parse('mostre produtos de viagens cósmicas',[{id:9,name:'Zumbilume',category:'Viagens cósmicas',description:'',cents:100}]).query==='viagens cosmicas');
+ check('não assumir produto inexistente',()=>fails(()=>C.validate(C.parse('adicione geladeira',catalog,{selectedId:5}),catalog)));
  check('adicionar identificado',()=>C.validate(C.parse('adicione 2 unidades de fone',catalog),catalog).quantity===2);
  check('referência contextual',()=>C.parse('adicione ao carrinho',catalog,{selectedId:5}).id===5);
  check('ação desconhecida',()=>fails(()=>C.validate({type:'eval'},catalog)));
