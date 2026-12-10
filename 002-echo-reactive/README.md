@@ -4,7 +4,7 @@ Entidade visual interativa para uma aula de quatro horas. Evolução independent
 
 ## Executar
 
-Abra a pasta no VS Code com Live Server ou execute `python -m http.server 8000` nela e acesse `http://localhost:8000`. Recomenda-se Chrome/Edge atualizado e permissão para o microfone. Para uso hospedado, HTTPS. A demonstração independente HTML é conveniente para testar via texto e simulação; sirva por localhost para as APIs de voz.
+Abra a pasta no VS Code com Live Server ou execute `python -m http.server 8000` nela e acesse `http://localhost:8000`. Recomenda-se Chrome/Edge atualizado e permissão para o microfone. Para uso hospedado, HTTPS. O simulador e a entrada de texto estão na interface; sirva por localhost para as APIs de voz.
 
 ## Modos
 
@@ -71,5 +71,6 @@ Com Node.js (apenas para testes): `node tests/rules.test.cjs` e `node tests/audi
 - https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API
 
 ## Evolução
+Na próxima fase, a entidade recebe respostas estruturadas. Em Commerce, os dados vão orientar uma compra guiada em uma tela, sem carrinho múltiplo.
 
-Echo Intelligence (LLM com JSON estruturado) será a próxima versão. Para a loja-escola, o motor de regras deve retornar intenções de negócio (buscar, filtrar, comparar, abrir carrinho), mantendo a execução de operações separada da interface visual e da futura IA.
+[Spec](../.specs/002-echo-reactive.md) · [Próxima fase: Intelligence](../003-echo-intelligence/README.md) · [Início](../README.md)

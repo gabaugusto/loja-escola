@@ -4,7 +4,7 @@ Uma entidade visual que ouve, responde e transforma a própria representação. 
 
 ## Executar sem IA
 
-Abra a pasta pelo Live Server do VS Code ou execute `python server.py` e abra http://127.0.0.1:8000. O modo **Demonstração** usa regras locais; não requer Ollama, chave de API ou dependências. O HTML independente distribuído à parte também oferece esse modo, mas o modelo local requer o servidor Python e a página servida por ele.
+Abra a pasta pelo Live Server do VS Code ou execute `python server.py` e abra http://127.0.0.1:8000. O modo **Demonstração** usa regras locais; não requer Ollama, chave de API ou dependências. O modo local requer o servidor Python e a página servida por ele.
 
 Experimente: “Explique o DNA”, “Mostre uma galáxia”, “Mostre um cristal”, “Mais energia”, “Fique calmo”, “Mostre Saturno”, “Volte ao normal”. A demonstração não é uma IA generativa e não responde a perguntas abertas.
 
@@ -47,7 +47,7 @@ Encontro 1: 30 min exploração; 45 min JSON e tipos; 45 min regras e contexto; 
 
 Encontro 2: 30 min arquitetura cliente-servidor; 45 min configuração prévia do LLM e teste de endpoint; 45 min prompt e saídas estruturadas; 30 min intervalo; 55 min integração e erros; 35 min apresentações. Baixe os modelos antes da aula. Caso não haja hardware suficiente, use o simulador e explique a integração com o backend.
 
-Desafio: implemente uma nova geometria (altere a lista de formas, o esquema Python, o motor e os testes), experimente um prompt e verifique se parâmetros inválidos são rejeitados. Evidências: JSON válido, mudança visual coerente, comando contextual e tratamento de erro. Extensão futura: um catálogo de ações permitidas na loja-escola, com validação no servidor e confirmação para mudanças relevantes.
+Desafio: implemente uma nova geometria (altere a lista de formas, o esquema Python, o motor e os testes), experimente um prompt e verifique se parâmetros inválidos são rejeitados. Evidências: JSON válido, mudança visual coerente, comando contextual e tratamento de erro. Na fase Commerce, observe como a coleta de campos e as ações permitidas são limitadas por regras de negócio e confirmação humana.
 
 ## Testes
 
@@ -61,3 +61,6 @@ python tests/test_server.py
 ```
 
 Os testes Python simulam a resposta do Ollama. Uma execução com modelo real e dispositivos de voz deve ser verificada no ambiente de aula.
+
+
+[Spec](../.specs/003-echo-intelligence.md) · [Próxima fase: Commerce](../004-echo-commerce/README.md) · [Início](../README.md)

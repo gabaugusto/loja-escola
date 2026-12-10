@@ -44,4 +44,6 @@ components
 services
 hooks
 assets
-`
+
+## Aplicação na trilha Echo
+A stack acima é exemplo da FormiFofo, não exigência desta trilha. Preserve HTML/CSS puro na fase 000, JavaScript sem frameworks nas seguintes e Python/Ollama opcionais nas fases 003/004. Não migre a arquitetura nem amplie o escopo.

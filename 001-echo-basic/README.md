@@ -4,7 +4,7 @@ Uma interface experimental que escuta, interpreta comandos e responde com voz, c
 
 ## Executando
 
-1. Extraia o ZIP e abra a pasta no VS Code.
+1. Abra a pasta 001-echo-basic no VS Code.
 2. Abra o `index.html` usando Live Server, ou execute no terminal `python -m http.server 8000` (Windows: `py -m http.server 8000`). Acesse http://localhost:8000.
 3. Recomenda-se testar primeiro no Chrome desktop, com internet e permissão de microfone. Outros navegadores podem não oferecer reconhecimento de voz. O recurso pode usar serviços remotos do navegador; não utilize informações pessoais nos testes.
 4. Clique em Iniciar conversa e diga “mostre Saturno”. Também é possível digitar ou clicar em um comando de exemplo. Não é necessário instalar dependências, criar contas ou utilizar chaves de API. O modo texto funciona offline; a voz depende do navegador e do sistema.
@@ -26,7 +26,7 @@ Os estados são `idle`, `listening`, `thinking`, `speaking` e `error`. O tema vi
 ## Organização
 
 ```
-project-echo-basic/
+001-echo-basic/
 ├── index.html          # Interface e controles
 ├── style.css           # Identidade visual e responsividade
 ├── js/
@@ -73,3 +73,6 @@ Execute `node tests/rules.test.cjs` para verificar a lógica de comandos, se tiv
 04 — Commerce: integração específica com a loja-escola, após análise do projeto existente. O motor visual e os adaptadores permanecem independentes da fonte de respostas.
 
 Referência: https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API
+
+
+[Spec](../.specs/001-echo-basic.md) · [Próxima fase: Reactive](../002-echo-reactive/README.md) · [Início](../README.md)
