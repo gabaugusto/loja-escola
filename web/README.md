@@ -210,3 +210,8 @@ Vocês podem pesquisar documentação, exemplos e referências e podem conversar
 > O que este código faz, por que ele está aqui e como sabemos que funciona?
 
 Divirtam-se com a ideia. Quanto mais estranha for a loja, mais importante será tornar sua interface clara, consistente e agradável de usar.
+
+
+## Extensão experimental: Echo Commerce
+
+Veja [ECHO.md](ECHO.md) para experimentar uma interface conversacional, com catálogo, filtros, comparação e carrinho simulado. O fluxo original continua disponível. A especificação está em [../.specs/echo-commerce.md](../.specs/echo-commerce.md).
