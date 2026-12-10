@@ -12,7 +12,7 @@ class EchoVoice{
  try{const r=this.rec=new SR();r.lang='pt-BR';r.continuous=false;r.interimResults=false;let received=false;
  r.onresult=e=>{if(ticket!==this.epoch)return;received=true;this.silence=0;const text=e.results[0][0].transcript;this.stopListening();this.onText(text);};
  r.onerror=e=>{if(ticket!==this.epoch)return;this.stopListening();if(e.error==='no-speech'){this.retry();}else{this.stop();this.onProblem('Não consegui usar a voz ('+e.error+'). Você pode tentar novamente ou digitar.');}};
- r.onend=()=>{if(ticket!==this.epoch||received)return;this.stopListening();this.retry();};r.start();this.timer=setTimeout(()=>{if(ticket===this.epoch){this.stopListening();this.retry();}},15000);
+ r.onend=()=>{if(ticket!==this.epoch||received)return;this.stopListening();this.retry();};r.onstart=()=>{if(ticket===this.epoch)this.onState('listening');};r.start();this.timer=setTimeout(()=>{if(ticket===this.epoch){this.stopListening();this.retry();}},15000);
  }catch{this.stop();this.onProblem('Não foi possível iniciar a escuta. Use o texto ou tente novamente.');}}
  retry(){if(!this.enabled)return;if(++this.silence<=1&&this.auto){this.listen();return;}this.enabled=false;this.onPause('Pausa por silêncio. Inicie novamente quando quiser.');}
  start(){this.enabled=true;this.silence=0;this.listen();}
