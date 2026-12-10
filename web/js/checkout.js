@@ -34,5 +34,10 @@ form?.addEventListener("submit", (event) => {
   const nome = document.querySelector("#nome").value.trim();
   sessionStorage.setItem("clienteNome", nome);
   sessionStorage.setItem("pedidoNumero", `PED-${Math.floor(100000 + Math.random() * 900000)}`);
+  // Somente o fluxo experimental do Echo limpa o carrinho após validação.
+  if (new URLSearchParams(location.search).get("echo") === "1") {
+    sessionStorage.removeItem("echo-commerce-cart-v1");
+    sessionStorage.removeItem("echo-commerce-checkout-v1");
+  }
   window.location.href = "sucesso.html";
 });

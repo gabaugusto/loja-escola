@@ -1,0 +1,33 @@
+const createJourney=require('../js/echo/journey.js');const catalog=require('../js/echo/catalog.js');
+function tests(J){
+ const ok=(b,m)=>{if(!b)throw Error(m);n++};let n=0;
+ let s=J.initial();let r=J.turn(s,'Quero comprar o Fone Nuvem');ok(r.stage==='quantity','produto');s=r.state;
+ r=J.turn(s,'Dois, por favor.');ok(r.stage==='payment'&&r.state.quantity===2,'quantidade');s=r.state;
+ r=J.turn(s,'Pix');ok(r.stage==='review'&&J.summary(r.state).total===29980,'pagamento e total');s=r.state;
+ r=J.turn(s,'confirmar compra');ok(r.stage==='done'&&r.state.order.total===29980,'confirmação');ok(J.turn(r.state,'confirmar compra').state.order.code===r.state.order.code,'idempotência');
+ r=J.turn(J.initial(),'Quero três cadernos modulares e vou pagar no cartão.');ok(r.stage==='review'&&J.summary(r.state).total===17970,'turno único');
+ ok(J.turn(J.initial(),'confirmar compra').stage==='product','sem confirmação prematura');
+ ok(J.turn(J.initial(),'mostre produtos de papelaria').show.length===2,'catálogo');
+ ok(J.turn(J.initial(),'produtos até 100 reais').show.length===3,'orçamento');
+ ok(J.turn(J.initial(),'quero caderno e estojo').show.length===2,'ambiguidade');
+ ok(J.turn(s,'mude para 4').state.quantity===4,'corrigir quantidade');
+ ok(J.turn(s,'boleto').state.payment==='boleto','corrigir pagamento');
+ ok(J.turn(s,'quero o estojo').stage==='quantity','trocar produto');
+ ok(J.turn(s,'cancelar').stage==='product','cancelar');
+ ok(J.turn(s,'não').state.status==='editing','rejeitar');
+ ok(J.turn(J.initial(),'quero 11 fones').state.quantity===null,'limite');
+ ok(J.turn(J.initial(),'quero 0 fones').state.quantity===null,'zero');
+ ok(J.turn(s,'dinheiro').state.status==='editing','pagamento não permitido');
+ ok(J.turn(s,'pix ou boleto').state.status==='editing','pagamento ambíguo');
+ ok(J.turn(J.initial(),'qualquer coisa',{productId:999,quantity:12,payment:'crypto'}).stage==='product','proposta inválida');
+ ok(J.turn(J.initial(),'gostaria de algo',{productId:5,quantity:2,payment:'pix'}).stage==='review','proposta válida');
+ ok(J.turn(s,'não entendi',{confirm:true}).stage==='review'&&!J.turn(s,'não entendi',{confirm:true}).state.order,'modelo não confirma');
+ ok(J.turn(J.initial(),'cartão 1234567890123456').state.quantity===null,'não usar número de cartão');
+ ok(J.turn(J.initial(),'quero duas garrafas').state.quantity===2,'plural');
+ ok(J.turn(J.initial(),'quero 2 fones').state.productId===5,'fone plural');
+ ok(J.turn(J.turn(s,'não').state,'confirmar compra').state.order===null,'bloquear confirmação após rejeição');
+ ok(J.turn(J.turn(s,'não').state,'mude para 3').stage==='review','revisão após ajuste');
+ ok(J.turn(s,'não quero pagar no Pix').stage==='edit','negação não autoriza');
+ return n;
+}
+console.log(tests(createJourney(catalog))+' testes da jornada passaram');
