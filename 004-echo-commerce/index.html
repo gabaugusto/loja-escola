@@ -1,31 +1,103 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Echo Commerce: uma loja conversacional experimental."><meta name="theme-color" content="#070c15"><title>ECHO / Commerce</title><link rel="stylesheet" href="css/echo-journey.css"></head>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Echo Commerce: uma loja conversacional experimental.">
+    <meta name="theme-color" content="#070c15">
+    <title>ECHO / Commerce</title>
+    <link rel="stylesheet" href="css/echo-journey.css">
+</head>
+
 <body><a class="skip" href="#conversation">Pular para a conversa</a>
-<main>
-<section class="experience" id="experience" data-state="idle" aria-labelledby="heroTitle">
-<header class="mast"><a class="wordmark" href="#experience" aria-label="Echo início"><span class="mark"></span> E C H O <small>COMMERCE</small></a><span class="edition"><span class="indicator"></span> EXPERIÊNCIA 04.1 <span class="desktop-only">/ LOJA ESCOLA</span></span></header>
-<div class="hero-grid">
- <div class="stage">
-  <div class="stage-coordinate" aria-hidden="true"><span>INTERFACE / 01</span><span>VOICE FIRST</span></div>
-  <canvas id="echoCanvas" aria-hidden="true"></canvas>
-  <div class="stage-bottom"><span id="signal">MIC DESLIGADO</span><span id="stateLabel" role="status">Em espera</span><span>PT · BR</span></div>
- </div>
- <div class="conversation" id="conversation">
-  <p class="overline" id="stepLabel">01 / DESCOBERTA</p>
-  <h1 id="heroTitle">O que você procura hoje?</h1>
-  <p id="echoReply" class="reply" role="status" aria-live="polite">Uma conversa é tudo de que precisamos. Posso encontrar um produto e preparar sua compra simulada.</p>
-  <p id="heard" class="heard" hidden></p>
-  <div id="dynamic" class="dynamic"></div>
-  <div class="voice-controls"><button class="mic-button" id="voiceStart" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg><span id="voiceLabel">Iniciar conversa</span></button><button class="quiet-button" id="retryVoice" type="button" hidden>Ouvir novamente</button></div>
-  <p id="hint" class="hint">Experimente: “Quero dois fones e vou pagar no Pix.”</p>
-  <form id="textForm" class="text-fallback" hidden><label class="sr-only" for="textInput">Digite seu comando</label><input id="textInput" maxlength="300" autocomplete="off" placeholder="Digite sua mensagem"><button type="submit">Enviar</button></form>
-  <button class="text-link" id="toggleText" type="button" aria-expanded="false">Prefiro digitar</button>
- </div>
-</div>
-<footer class="hero-foot"><div class="steps" id="steps" aria-label="Etapas da compra"><span data-step="product">01 Produto</span><span data-step="quantity">02 Quantidade</span><span data-step="payment">03 Pagamento</span><span data-step="review">04 Revisão</span></div><a href="#laboratorio">Explorar por trás da interface ↓</a></footer>
-</section>
-<section class="lab" id="laboratorio"><div class="lab-head"><p class="overline">ECHO / BEHIND THE SIGNAL</p><h2>Por trás da conversa.</h2><p>Um laboratório de interação, programação e inteligência artificial.</p></div><div class="lab-grid">
-<div class="lab-card"><h3>Configurações</h3><label for="mode">Motor de interpretação</label><select id="mode"><option value="rules">Regras locais · padrão</option><option value="llm">Ollama · interpretação opcional</option></select><label class="check"><input type="checkbox" id="autoListen" checked> Continuar ouvindo após cada resposta</label><label class="check"><input type="checkbox" id="voiceOutput" checked> Respostas faladas</label><p class="hint">O microfone só é ativado após seu comando inicial. Reconhecimento de fala pode utilizar serviços do navegador. Não informe dados pessoais, cartão ou chave Pix.</p><button class="quiet-button" id="restart" type="button">Reiniciar experiência</button></div>
-<div class="lab-card"><h3>Signal inspector</h3><div class="meter"><span>Amplitude</span><progress id="volume" max="1" value="0"></progress></div><div class="meter"><span>Graves</span><progress id="bass" max="1" value="0"></progress></div><div class="meter"><span>Agudos</span><progress id="treble" max="1" value="0"></progress></div><details><summary>Estado e contrato JSON</summary><pre id="inspector">{}</pre></details><details><summary>Histórico desta conversa</summary><ol id="history"></ol></details></div>
-</div><h3 class="catalog-heading">Catálogo da experiência</h3><div class="catalog" id="catalog"></div><p class="hint">Simulação acadêmica. Frete fictício gratuito. Nenhuma cobrança, envio, cadastro ou dado financeiro real.</p></section>
-</main><script src="js/echo/catalog.js"></script><script src="js/echo/journey.js"></script><script src="js/echo/experience-orb.js"></script><script src="js/echo/voice.js"></script><script src="js/echo/experience.js"></script></body></html>
+    <main>
+        <section class="experience" id="experience" data-state="idle" aria-labelledby="heroTitle">
+            <header class="mast"><a class="wordmark" href="#experience" aria-label="Echo início"><span
+                        class="mark"></span> E C H O <small>COMMERCE</small></a><span class="edition"><span
+                        class="indicator"></span> EXPERIÊNCIA 04.1 <span class="desktop-only">/ LOJA
+                        ESCOLA</span></span></header>
+            <div class="hero-grid">
+                <div class="stage">
+                    <div class="stage-coordinate" aria-hidden="true"><span>INTERFACE / 01</span><span>VOICE FIRST</span>
+                    </div>
+                    <canvas id="echoCanvas" aria-hidden="true"></canvas>
+                    <div class="stage-bottom"><span id="signal">MIC DESLIGADO</span><span id="stateLabel"
+                            role="status">Em espera</span><span>PT · BR</span></div>
+                </div>
+                <div class="conversation" id="conversation">
+                    <p class="overline" id="stepLabel">01 / DESCOBERTA</p>
+                    <h1 id="heroTitle">O que você procura hoje?</h1>
+                    <p id="echoReply" class="reply" role="status" aria-live="polite">Uma conversa é tudo de que
+                        precisamos. Posso encontrar um produto e preparar sua compra simulada.</p>
+                    <p id="heard" class="heard" hidden></p>
+                    <div id="dynamic" class="dynamic"></div>
+                    <div class="voice-controls"><button class="mic-button" id="voiceStart" type="button"
+                            aria-pressed="false"><svg viewBox="0 0 24 24" width="23" height="23" fill="none"
+                                stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                                <rect x="9" y="2" width="6" height="13" rx="3" />
+                                <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" />
+                            </svg><span id="voiceLabel">Iniciar conversa</span></button><button class="quiet-button"
+                            id="retryVoice" type="button" hidden>Ouvir novamente</button></div>
+                    <p id="hint" class="hint">Experimente: “Quero dois fones e vou pagar no Pix.”</p>
+                    <form id="textForm" class="text-fallback" hidden><label class="sr-only" for="textInput">Digite seu
+                            comando</label><input id="textInput" maxlength="300" autocomplete="off"
+                            placeholder="Digite sua mensagem"><button type="submit">Enviar</button></form>
+                    <button class="text-link" id="toggleText" type="button" aria-expanded="false">Prefiro
+                        digitar</button>
+                </div>
+            </div>
+            <footer class="hero-foot">
+                <div class="steps" id="steps" aria-label="Etapas da compra"><span data-step="product">01
+                        Produto</span><span data-step="quantity">02 Quantidade</span><span data-step="payment">03
+                        Pagamento</span><span data-step="review">04 Revisão</span></div><a href="#laboratorio">Explorar
+                    por trás da interface ↓</a>
+            </footer>
+        </section>
+        <section class="lab" id="laboratorio">
+            <div class="lab-head">
+                <p class="overline">ECHO / BEHIND THE SIGNAL</p>
+                <h2>Por trás da conversa.</h2>
+                <p>Um laboratório de interação, programação e inteligência artificial.</p>
+            </div>
+            <div class="lab-grid">
+                <div class="lab-card">
+                    <h3>Configurações</h3><label for="mode">Motor de interpretação</label><select id="mode">
+                        <option value="rules">Regras locais · padrão</option>
+                        <option value="llm">Ollama · interpretação opcional</option>
+                    </select><label class="check"><input type="checkbox" id="autoListen" checked> Continuar ouvindo após
+                        cada resposta</label><label class="check"><input type="checkbox" id="voiceOutput" checked>
+                        Respostas faladas</label>
+                    <p class="hint">O microfone só é ativado após seu comando inicial. Reconhecimento de fala pode
+                        utilizar serviços do navegador. Não informe dados pessoais, cartão ou chave Pix.</p><button
+                        class="quiet-button" id="restart" type="button">Reiniciar experiência</button>
+                </div>
+                <div class="lab-card">
+                    <h3>Signal inspector</h3>
+                    <div class="meter"><span>Amplitude</span><progress id="volume" max="1" value="0"></progress></div>
+                    <div class="meter"><span>Graves</span><progress id="bass" max="1" value="0"></progress></div>
+                    <div class="meter"><span>Agudos</span><progress id="treble" max="1" value="0"></progress></div>
+                    <details>
+                        <summary>Estado e contrato JSON</summary>
+                        <pre id="inspector">{}</pre>
+                    </details>
+                    <details>
+                        <summary>Histórico desta conversa</summary>
+                        <ol id="history"></ol>
+                    </details>
+                </div>
+            </div>
+            <h3 class="catalog-heading">Catálogo da experiência</h3>
+            <div class="catalog" id="catalog"></div>
+            <p class="hint">Simulação acadêmica. Frete fictício gratuito. Nenhuma cobrança, envio, cadastro ou dado
+                financeiro real.</p>
+        </section>
+    </main>
+    <script src="js/echo/catalog.js"></script>
+    <script src="js/echo/journey.js"></script>
+    <script src="js/echo/experience-orb.js"></script>
+    <script src="js/echo/voice.js"></script>
+    <script src="js/echo/experience.js"></script>
+</body>
+
+</html>
