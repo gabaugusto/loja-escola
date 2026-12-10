@@ -1,0 +1,43 @@
+/* Interface: renderiza dados, controla turnos e não executa ações externas. */
+(()=>{
+ const J=createJourney(EchoCatalog),$=id=>document.getElementById(id),orb=new ExperienceOrb($('echoCanvas'));
+ let state=J.initial(),busy=false,history=[],requestEpoch=0,requestController=null,visualState='idle';
+ const labels={idle:'Em espera',listening:'Ouvindo você',thinking:'Interpretando',speaking:'Respondendo',review:'Aguardando confirmação',done:'Pedido concluído',error:'Atenção'};
+ const stages={product:['01 / DESCOBERTA','O que você procura hoje?'],quantity:['02 / QUANTIDADE','Quantas unidades?'],payment:['03 / PAGAMENTO','Como prefere pagar?'],review:['04 / REVISÃO','Está tudo certo?'],done:['05 / CONCLUÍDO','Pedido confirmado.']};
+ function displayState(s){visualState=s;$('experience').dataset.state=s;$('stateLabel').textContent=labels[s];$('signal').textContent=s==='listening'?'MIC ATIVO':'MIC DESLIGADO';orb.setState(s);syncVoice();}
+ function syncVoice(){$('voiceStart').setAttribute('aria-pressed',String(voice.enabled));$('voiceLabel').textContent=voice.enabled?'Pausar conversa':state.status==='done'?'Nova conversa':'Iniciar conversa';$('retryVoice').hidden=!(voice.enabled&&!voice.auto&&!voice.speaking&&visualState!=='listening'&&!busy);}
+ function showText(){ $('textForm').hidden=false;$('toggleText').setAttribute('aria-expanded','true');$('toggleText').textContent='Ocultar campo de texto';}
+ function problem(msg){displayState('error');$('hint').textContent=msg;showText();syncVoice();}
+ const voice=new EchoVoice({onText:text=>submit(text,true),onState:displayState,onSignal:s=>{orb.setSignal(s);for(const k of ['volume','bass','treble'])$(k).value=s[k];},onProblem:problem,onPause:msg=>{if(msg)$('hint').textContent=msg;syncVoice();}});
+ function add(parent,tag,text,cls){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;parent.append(el);return el;}
+ function chip(p,interactive=false){const el=document.createElement(interactive?'button':'div');if(interactive){el.type='button';el.addEventListener('click',()=>submit('Quero '+p.name));}el.className='product-chip';add(el,'span',p.symbol,'symbol').setAttribute('aria-hidden','true');const info=add(el,'div');add(info,'strong',p.name);add(info,'small',p.category);add(el,'span',J.cash(p.cents),'price');return el;}
+ function render(r,source='rules'){
+  const step=J.stage(state),[label,title]=stages[step];$('stepLabel').textContent=label;$('heroTitle').textContent=title;$('echoReply').textContent=r.reply;
+  const order=['product','quantity','payment','review'];document.querySelectorAll('[data-step]').forEach(el=>{const ix=order.indexOf(el.dataset.step),current=step==='done'?4:order.indexOf(step);el.classList.toggle('active',ix===current);el.classList.toggle('passed',ix<current);if(ix===current)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});
+  const dyn=$('dynamic');dyn.replaceChildren();const p=J.product(state),x=J.summary(state);
+  if(x&&(step==='review'||step==='done')){const card=add(dyn,'div',undefined,'receipt');add(card,'small',step==='done'?'COMPROVANTE SIMULADO · '+state.order.code:'RESUMO DA COMPRA');const row=add(card,'div',undefined,'row');add(row,'strong',x.product.name+' × '+x.quantity);add(row,'span',J.cash(x.total));const pay=add(card,'div',undefined,'row');add(pay,'small','Pagamento');add(pay,'span',x.payment+' simulado');add(card,'small','Frete fictício grátis · nenhuma cobrança');add(card,'div',J.cash(x.total),'total');const b=add(card,'div',undefined,'buttons');const confirm=add(b,'button',step==='done'?'Nova compra':'Confirmar compra','confirm');confirm.type='button';confirm.addEventListener('click',()=>submit(step==='done'?'nova compra':'confirmar compra'));if(step==='review'){const cancel=add(b,'button','Alterar pedido');cancel.type='button';cancel.addEventListener('click',()=>submit('corrigir'));}}
+  else if(r.show){const options=add(dyn,'div',undefined,'option-list');r.show.forEach(p=>options.append(chip(p,true)));}
+  else if(p){dyn.append(chip(p));if(state.quantity!==null)add(dyn,'small',state.quantity+' unidade(s) · '+J.cash(p.cents*state.quantity),'hint');}
+  $('inspector').textContent=JSON.stringify({source,stage:step,productId:state.productId,quantity:state.quantity,payment:state.payment,status:state.status,order:state.order},null,2);
+  $('history').replaceChildren();history.slice(-12).forEach(h=>add($('history'),'li',h.role+': '+h.text));
+  $('hint').textContent=step==='done'?'Diga “nova compra” para recomeçar.':step==='review'?'Diga “confirmar compra”, ou informe o que deseja alterar.':step==='payment'?'Pix, cartão de crédito ou boleto. Não diga dados bancários.':step==='quantity'?'Você pode dizer “dois” ou “três unidades”.':'Experimente: “Quero dois fones e vou pagar no Pix.”';
+ }
+ async function submit(text,fromVoice=false){text=String(text).trim().slice(0,300);if(!text||busy)return;busy=true;const ticket=++requestEpoch;voice.stopListening();window.speechSynthesis?.cancel();voice.speaking=false;displayState('thinking');$('heard').hidden=false;
+ // Não registrar ou enviar sequências longas de dígitos.
+ const unsafe=/\d(?:[\s.-]*\d){7,}|\b(?:cpf|senha|cvv|chave pix|numero do cartao)\b/i.test(J.extract?text.normalize('NFD').replace(/[\u0300-\u036f]/g,''):text);
+ if(unsafe){$('heard').textContent='Informação pessoal omitida';busy=false;const reply='Não preciso de dados pessoais ou financeiros. Informe somente produto, quantidade e meio de pagamento fictício.';$('echoReply').textContent=reply;voice.say(reply,state.status==='review'?'review':'idle');return;}
+ $('heard').textContent='Você: “'+text+'”';history.push({role:'Você',text});let r=J.turn(state,text),source='rules';
+ try{
+  if(r.unrecognized&&$('mode').value==='llm'){
+   try{requestController=new AbortController();const timer=setTimeout(()=>requestController?.abort(),42000);let res;try{res=await fetch('/api/echo-commerce',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,catalog:EchoCatalog,state:{productId:state.productId,quantity:state.quantity,payment:state.payment},history:[]}),signal:requestController.signal});}finally{clearTimeout(timer);requestController=null;}if(!res.ok)throw Error('LLM indisponível');const proposal=await res.json();if(ticket!==requestEpoch)return;r=J.turn(state,text,proposal);source='llm (slots validados)';}catch{if(ticket!==requestEpoch)return;source='rules (LLM indisponível)';}
+  }
+  if(ticket!==requestEpoch)return;state=r.state;history.push({role:'Echo',text:r.reply});history=history.slice(-12);render(r,source);busy=false;voice.say(r.reply,state.status==='done'?'done':state.status==='review'?'review':'idle',state.status!=='done');
+ }finally{if(ticket===requestEpoch)busy=false;}
+ }
+ function restart(startVoice=false){requestEpoch++;requestController?.abort();busy=false;voice.stop();state=J.initial();history=[];$('heard').hidden=true;render({reply:'Uma conversa é tudo de que precisamos. O que você procura hoje?'});displayState('idle');if(startVoice){voice.enabled=true;voice.say('Olá! Bem-vindo à loja. O que você procura hoje?','idle');}}
+ $('voiceStart').addEventListener('click',()=>{if(voice.enabled){requestEpoch++;requestController?.abort();busy=false;voice.stop();displayState(state.status==='review'?'review':'idle');$('hint').textContent='Conversa pausada. Inicie novamente quando quiser.';}else if(state.status==='done'){restart(true);}else{voice.enabled=true;voice.silence=0;syncVoice();voice.listen();}});
+ $('retryVoice').addEventListener('click',()=>voice.listen());$('autoListen').addEventListener('change',e=>{voice.auto=e.target.checked;syncVoice();});$('voiceOutput').addEventListener('change',e=>{voice.output=e.target.checked;if(!voice.output&&voice.speaking){voice.stopListening();voice.speaking=false;window.speechSynthesis?.cancel();displayState(state.status==='review'?'review':state.status==='done'?'done':'idle');if(voice.enabled&&voice.auto&&state.status!=='done')voice.listen();}});
+ $('toggleText').addEventListener('click',()=>{if($('textForm').hidden){showText();$('textInput').focus();}else{$('textForm').hidden=true;$('toggleText').setAttribute('aria-expanded','false');$('toggleText').textContent='Prefiro digitar';}});
+ $('textForm').addEventListener('submit',e=>{e.preventDefault();const input=$('textInput');const text=input.value;input.value='';submit(text);});$('restart').addEventListener('click',()=>restart());$('catalog').replaceChildren(...EchoCatalog.map(p=>chip(p,true)));window.addEventListener('pagehide',()=>{requestEpoch++;requestController?.abort();voice.stop();});
+ render({reply:$('echoReply').textContent});displayState('idle');
+})();
