@@ -1,0 +1,32 @@
+const C=require('../js/echo/commerce.js');
+function runTests(C) {
+ const catalog=[{id:1,name:'Mochila Horizonte',category:'Acessórios',description:'Estudo',cents:18990},{id:2,name:'Caderno Modular',category:'Papelaria',description:'Capa dura',cents:5990},{id:5,name:'Fone Nuvem',category:'Tecnologia',description:'Música',cents:14990},{id:6,name:'Estojo Pixel',category:'Papelaria',description:'Canetas',cents:3990}];
+ let count=0;const check=(name,fn)=>{if(!fn())throw Error(name);count++;};
+ const fails=fn=>{try{fn();return false}catch{return true}};
+ check('categoria',()=>C.filter(catalog,'PAPELARIA').length===2);
+ check('preço em centavos',()=>C.filter(catalog,'',10000).length===2);
+ check('acentos',()=>C.filter(catalog,'acessorios').length===1);
+ check('orçamento',()=>C.parse('Tenho até 100 reais',catalog).maxPrice===10000);
+ check('decimal',()=>C.parse('até R$ 59,90',catalog).maxPrice===5990);
+ check('combinar',()=>C.parse('papelaria até 50 reais',catalog).query==='papelaria');
+ check('comparação',()=>C.validate(C.parse('Compare o caderno e o estojo',catalog),catalog).ids.join(',')==='2,6');
+ check('mais barato',()=>C.parse('qual o mais barato?',catalog).type==='cheapest');
+ check('plural e quantidade',()=>{const a=C.validate(C.parse('adicione 2 fones',catalog),catalog);return a.id===5&&a.quantity===2;});
+ check('categoria autoral',()=>C.parse('mostre produtos de viagens cósmicas',[{id:9,name:'Zumbilume',category:'Viagens cósmicas',description:'',cents:100}]).query==='viagens cosmicas');
+ check('não assumir produto inexistente',()=>fails(()=>C.validate(C.parse('adicione geladeira',catalog,{selectedId:5}),catalog)));
+ check('adicionar identificado',()=>C.validate(C.parse('adicione 2 unidades de fone',catalog),catalog).quantity===2);
+ check('referência contextual',()=>C.parse('adicione ao carrinho',catalog,{selectedId:5}).id===5);
+ check('ação desconhecida',()=>fails(()=>C.validate({type:'eval'},catalog)));
+ check('id inválido',()=>fails(()=>C.validate({type:'add',id:99,quantity:1},catalog)));
+ check('quantidade inválida',()=>fails(()=>C.validate({type:'add',id:5,quantity:0},catalog)));
+ check('visual inválido',()=>fails(()=>C.validateVisual({shape:'script',color:'#ffffff',energy:0,rotation:0})));
+ check('visual válido',()=>C.validateVisual({shape:'sphere',color:'#ffffff',energy:1,rotation:0}).energy===1);
+ let cart=C.changeCart([],{type:'add',id:5,quantity:2},catalog);
+ check('total',()=>C.total(C.lines(cart,catalog))===29980);
+ check('limite',()=>fails(()=>C.changeCart(cart,{type:'add',id:5,quantity:9},catalog)));
+ check('remoção',()=>C.changeCart(cart,{type:'remove',id:5,quantity:2},catalog).length===0);
+ check('storage inválido',()=>C.readCart([{id:99,quantity:1},{id:5,quantity:0}],catalog).length===0);
+ check('checkout',()=>C.parse('quero finalizar',catalog).type==='checkout');
+ return count;
+}
+console.log(runTests(C)+' verificações passaram');
